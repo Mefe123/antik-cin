@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#060604"><title>Antik Çin — Son Slayt</title><meta name="description" content="Sarı Irmak kıyılarından İpek Yolları’na, 12 sahnelik etkileşimli bir tarih yolculuğu.">
+<meta property="og:title" content="Antik Çin — Son Slayt"><meta property="og:description" content="Sarı Irmak kıyılarından İpek Yolları’na, 12 sahnelik etkileşimli bir tarih yolculuğu.">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR">
+<meta property="og:image" content="https://mefe123.github.io/antik-cin/assets/antik-cin.jpg"><meta property="og:image:alt" content="Gün doğumunda Sarı Irmak üzerinde bir kayık">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,"><link rel="preload" href="assets/dynasty.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/cg1.ttf" as="font" type="font/ttf" crossorigin>
+<script defer src="assets/three.min.js"></script><script defer src="film.js"></script>
+<style>@font-face{font-family:CG;font-weight:500;font-style:italic;font-display:swap;src:url(assets/cg0.ttf) format("truetype")}
+@font-face{font-family:CG;font-weight:500;font-style:normal;font-display:swap;src:url(assets/cg1.ttf) format("truetype")}
+@font-face{font-family:CG;font-weight:600;font-style:normal;font-display:swap;src:url(assets/cg2.ttf) format("truetype")}
+@font-face{font-family:Brush;font-weight:400;font-style:normal;font-display:swap;src:url(assets/dynasty.ttf) format("truetype")}
+*{box-sizing:border-box}html,body{margin:0;height:100%;width:100%;overflow:hidden;background:#070707;color:#fff1d9}body{display:grid;place-items:center;font-family:CG,Georgia,serif;-webkit-tap-highlight-color:transparent}
+button,a{font:inherit;color:inherit;cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;background:none;border:0;padding:0;touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #f8b04e;outline-offset:2px}
+#stage{width:min(100vw,177.777778vh);aspect-ratio:16/9;position:relative;container-type:inline-size;overflow:clip;isolation:isolate;user-select:none;background:#130e0a;touch-action:pan-y}
+#film,#fallback,#paper,#cut,#contour,#dimmer,#shock{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#fallback{background-size:cover;background-position:center}#contour{box-shadow:inset 0 0 10cqw 2cqw #10070463;background:radial-gradient(ellipse at center,transparent 44%,#110b096e);pointer-events:none}
+#paper{color:#222e45;font-family:Calibri,'Segoe UI',sans-serif;background:white;transform-origin:11.8% 38.4%;will-change:clip-path}
+.office{position:absolute;inset:0;display:none}
+h1,h2,p{margin:0;line-height:1.05}
+#title{display:block;padding:18% 10.2%}
+#title h1,#reprise h2{font-weight:500;font-size:6.55cqw;letter-spacing:-.02em}
+#title p,#reprise p{font-size:2.81cqw;color:#737c87;margin-top:1.67cqw;line-height:1.2}
+#agenda{padding:7.8% 10.5%}
+#agenda h2{font-weight:500;font-size:5cqw;margin-bottom:6.1cqw}
+.item{font-size:2.78cqw;position:relative;margin:0 0 2.44cqw 3.5cqw;color:#424854;line-height:1.28;transform-origin:0 45%}
+.item:before{content:"";position:absolute;background:#2d73bd;width:.89cqw;height:.89cqw;border-radius:50%;left:-2.88cqw;top:1.36cqw}
+#one:before{display:none}
+#barline{position:absolute;bottom:0;left:0;width:100%;height:2.08%;background:#2c6bb3}
+#page{position:absolute;bottom:4.5%;right:4.9%;color:#526176;font-size:1.5cqw}
+#cursor{position:absolute;width:1.85cqw;left:0;top:0;opacity:0;filter:drop-shadow(0 1px 2px #16141659)}#cursor svg{display:block}
+#inkdrop{position:absolute;border-radius:50%;background:radial-gradient(ellipse at 26% 24%,#ffffffe8 0%,#c7efffe3 7%,#83c6f6a3 13%,transparent 26%),radial-gradient(ellipse at 55% 20%,#267ece,#11477b 52%,#3887c6 78%,#d4f1ff 92%);width:1cqw;height:1cqw;transform:translate(-50%,-50%);z-index:4;pointer-events:none}
+#reprise{padding:18% 10.2%}#reprise p{display:inline-block;background:linear-gradient(#b6d6ff,#b6d6ff) right center / 0% 100% no-repeat;border-right:.115cqw solid transparent}#reprise p.rewrite{font-size:3.37cqw;font-family:CG,serif;font-style:italic;color:#6d4937}#shock{z-index:3;pointer-events:none;opacity:0}
+#copy{position:absolute;left:7.2%;top:50%;width:38%;transform:translateY(-50%);font-weight:500;pointer-events:none;filter:drop-shadow(0 .13cqw .43cqw #10030052)}
+#copy.r{left:57.6%;width:36%}#copy.top,#copy.center{top:10%;left:10%;width:80%;text-align:center;transform:none}
+#copy.center{top:13%}
+#copy h2{font-size:5.7cqw;line-height:.99;font-weight:500;letter-spacing:-.047em;margin:0 0 1.25cqw;text-wrap:balance;padding:0 0 .12em}
+#copy .super{color:#edbe7e;font:600 1cqw 'Segoe UI',sans-serif;letter-spacing:.21em;text-transform:uppercase;margin-bottom:1.24cqw}
+#copy p{font-size:2.02cqw;line-height:1.25;max-width:92%;text-wrap:pretty}
+#copy.top p,#copy.center p{max-width:64%;margin:auto;text-wrap:balance}
+#copy.top h2{font-size:5cqw;margin-bottom:.71cqw}#copy.center h2{font-size:6.66cqw}
+#copy .super:empty,#copy p:empty{display:none}
+#copy[data-time="156.98"] h2,#copy[data-time="99.1"] h2{font-size:7.4cqw}
+#copy[data-time="93.3"],#copy[data-time="86.5"]{top:6%}
+#copy[data-time="93.3"] h2,#copy[data-time="86.5"] h2{font-size:4.7cqw}
+#copy[data-time="32.2"] h2{font-size:5.3cqw}
+#copy[data-time="11.4"]{top:47%;width:37%}
+#copy[data-time="99.1"]{width:33%}
+#copy[data-time="172.16"]{top:34%}
+#copy[data-time="55.8"],#copy[data-time="50.6"],#copy[data-time="60.75"]{top:45%}
+#copy[data-time="200.72"] h2{font-size:5.7cqw}
+#copy[data-time="189.36"]{width:30%}
+#bonus{position:absolute;left:57.6%;top:72%;gap:1cqw;display:none}
+#bonus button{font-size:1.74cqw;border:1px solid #f4ce83aa;border-radius:50%;width:3.56cqw;height:3.56cqw;background:#34141055}
+#bonus button:hover,#bonus button.hit{background:#a33519;border-color:#e5c480;box-shadow:0 0 1.8cqw #f1a5377d}
+#bonus:after{content:'İki notayı dinle';align-self:center;color:#ebcf99;font:500 1.05cqw 'Segoe UI',sans-serif}
+#cut{z-index:5;opacity:0;background:black}
+#endBtns,#prompt{position:absolute;display:flex;gap:2.1cqw;bottom:19%;left:10.2%;align-items:center;z-index:6;font-family:Calibri,'Segoe UI',sans-serif;font-size:1.36cqw;color:#456581}
+#endBtns{display:none}
+#prompt #run,#again{padding:.84cqw 1.66cqw;border-radius:.21cqw;background:#2b6cb1;color:white;font-size:1.5cqw}#run:hover,#again:hover{filter:brightness(1.14)}
+#library:hover,#quiet:hover{text-decoration:underline}
+#controls{display:flex;position:absolute;bottom:0;left:0;right:0;height:8.8%;padding:0 2.89%;justify-content:space-between;align-items:center;z-index:9;font:500 clamp(10px,1.12cqw,22px) 'Segoe UI',Arial,sans-serif;transition:opacity .38s,transform .38s;color:#fff8e8;background:linear-gradient(0deg,#110d0ce3,#110d0c69);gap:1cqw}
+#stage.inactive #controls:not(:focus-within):not(:hover),#stage.preroll #controls{opacity:0;transform:translateY(15%);pointer-events:none}#stage.inactive{cursor:none}
+#stage.preroll #controls{display:none}#controls button{color:inherit;padding:.55cqw .6cqw;min-width:2.56cqw;min-height:2.56cqw;border-radius:2px}
+#controls button:hover{color:#ffce8a;background:#ffefd022}
+.cluster{display:flex;align-items:center;gap:.74cqw}
+#prev,#next,#fs{font:400 1.91cqw/1 Arial}#fs{font-size:2.23cqw}#clock{margin-left:.25cqw;letter-spacing:.055em;opacity:.78;font-size:1cqw;font-variant-numeric:tabular-nums}
+#chapters{position:absolute;left:50%;transform:translateX(-50%);max-width:36%;white-space:nowrap}
+#scrub{position:absolute;bottom:100%;left:0;right:0;height:3px;background:#ffffff42;display:flex;align-items:center}
+#scrub:after{content:"";display:block;width:var(--percent,0%);height:100%;background:#f6bb66}
+#seek{appearance:none;position:absolute;inset:auto 0;margin:0;width:100%;height:18px;background:none;opacity:0;cursor:pointer}#seek:focus-visible{opacity:1}
+#toast{position:absolute;left:50%;transform:translateX(-50%);bottom:12%;z-index:20;background:#140e0ae5;padding:.65em 1.4em;font:500 clamp(12px,1.22cqw,28px) 'Segoe UI',sans-serif;opacity:0;pointer-events:none;transition:opacity .23s}
+dialog{position:fixed;inset:0;margin:auto;border:0;width:100%;max-width:100vw;height:100%;max-height:100dvh;overflow:auto;background:#10100f;color:#f6ecda;padding:0}
+dialog[open]{animation:show .32s ease-out}dialog::backdrop{background:#14100de7}@keyframes show{from{opacity:0;transform:scale(.98)}}
+#close{position:fixed;right:3vw;top:3vh;border:1px solid #e8c49388;width:42px;height:42px;border-radius:50%;font-size:26px;background:#0e0e0ceb;z-index:10}
+#pane{margin:auto;padding:7vh 7vw 6vh;max-width:1620px}#pane h2{font-size:clamp(36px,4.1vw,82px);font-weight:500;letter-spacing:-.035em;margin-bottom:.56em}
+#pane .tiny,#pane a,.actions{font:400 clamp(14px,1.04vw,22px)/1.5 'Segoe UI',sans-serif;color:#e0bb89}#pane .tiny{margin:1em 0}
+#pane a{display:block;text-decoration:none;padding:.65em 0;border-bottom:1px solid #f4cc9254}
+#pane a:hover{color:white}
+#pane p{font:500 clamp(22px,1.78vw,38px)/1.36 CG;margin:.7em 0}
+.pairs{display:grid;grid-template-columns:43% 50%;gap:7%}
+.pairs img{width:100%;max-height:76vh;object-fit:contain;cursor:zoom-in}
+.actions{display:flex;gap:1.31em;flex-wrap:wrap;margin-bottom:2em}
+.actions button{border-bottom:1px solid #e0bb89;padding:.45em 0}
+.catalogue{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6vh 2vw}
+.catalogue button{display:flex;align-items:center;justify-content:start;text-align:left;gap:1.1vw;padding:1.37vh 0;border-top:1px solid #e7c19144;font-size:clamp(18px,1.7vw,36px)}
+.catalogue img{width:27%;height:auto;aspect-ratio:1.66;object-fit:cover}.catalogue button:hover{color:#efac60}
+.catalogue .num{display:block;font:500 clamp(11px,.95vw,21px) 'Segoe UI',sans-serif;color:#d3a977;margin-bottom:.4em}
+#bigImage{width:100%;max-height:87vh;object-fit:contain;cursor:zoom-out}
+@media(max-width:750px){.catalogue{grid-template-columns:1fr}.pairs{display:block}.pairs img{max-height:40vh}#pane{padding-top:10vh}.catalogue button{gap:4vw}#clock{display:none}#controls{font-size:1.73cqw}#prev,#next,#fs{font-size:3cqw}#controls button{min-width:3.6cqw}#prompt,#endBtns{font-size:1.9cqw}#prompt #run,#again{font-size:2cqw}#copy p{font-size:2.14cqw}}
+@media(max-aspect-ratio:1/1){#stage{align-self:center}body:after{content:"Daha geniş bir görüntü için cihazı yatay çevirin.";position:fixed;bottom:7vh;text-align:center;font:14px 'Segoe UI',sans-serif;color:#dbc9ad;pointer-events:none}body:has(dialog[open]):after{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+@supports(height:100dvh){body{height:100dvh}#stage{width:min(100vw,177.777778dvh)}}
+#stage.loading #prompt,#stage.loading #controls,#stage.loading #inkdrop{display:none}
+#stage.loading #title:after{content:"Sunum yükleniyor…";position:absolute;bottom:20%;font-size:max(12px,1.3cqw);color:#627387}
+@media (pointer:coarse){
+ #prompt,#endBtns{font-size:max(12px,2.1cqw);gap:3.4cqw;bottom:16%}
+ #prompt #run,#again{font-size:max(13px,2.2cqw);padding:max(7px,1.2cqw) max(10px,2cqw)}
+ #controls{height:max(36px,10%);font-size:clamp(10px,1.7cqw,17px);padding:0 1%}
+ #prev,#next,#fs{font-size:clamp(16px,3cqw,26px)}#controls button{min-width:6.2cqw;min-height:30px}#clock{display:none}
+ #bonus button{width:5cqw;height:5cqw;font-size:2.4cqw}
+}
+@media (pointer:coarse) and (max-width:530px){#chapters{left:45%}#copy .super{font-size:1.35cqw}#copy p{font-size:2.48cqw}#controls button#book,#controls button#audio{padding:0 1cqw}}
+</style></head>
+<body>
+<main class="loading preroll" id="stage" aria-label="Antik Çin, etkileşimli üç boyutlu sunum">
+<canvas id="film" aria-hidden="true"></canvas><div id="fallback"></div>
+<div id="contour"></div><div id="dimmer"></div><div id="paper">
+<div class="office" id="title"><h1>Antik Çin</h1><p>Nehirlerden imparatorluğa</p></div>
+<div class="office" id="agenda"><h2>İçindekiler</h2><div class="item" id="one">Coğrafya ve tarım</div><div class="item">İnançlar ve yönetim</div><div class="item">Ticaret ve gündelik hayat</div></div>
+<div class="office" id="reprise"><h2>Antik Çin</h2><p>O akşam yağmur yağdı.</p></div>
+<div id="barline"></div><div id="page">1</div><div id="cursor"><svg viewBox="0 0 28 36"><path d="M2 2L2 30L10 22L15 34L21 31L15 20L26 19Z" fill="#182438" stroke="white" stroke-width="1.5"/></svg></div>
+</div>
+<div id="inkdrop"></div><div id="shock"></div>
+<div id="copy" aria-live="polite"></div><div id="cut"></div><div id="weather"></div>
+<div id="bonus"><button id="tone0">1</button><button id="tone1">2</button></div>
+<div id="endBtns"><button id="again">Baştan izle</button><button id="library">Eserleri incele</button></div>
+<div id="prompt"><button id="run">▶ &nbsp; Sunumu başlat</button><button id="quiet">Sessiz izle</button></div>
+<nav id="controls" aria-label="Oynatma"><div id="scrub"><input type="range" id="seek" min="0" max="222" step=".05" value="0" aria-label="Zaman çizelgesi"></div>
+<div class="cluster"><button id="play" title="Oynat veya duraklat (A)">▶</button><button id="prev" title="Geri (Sol ok)">←</button><button id="next" title="İleri (Sağ ok)">→</button><span id="clock">0:00</span></div>
+<button id="chapters" title="Bölümler (M)">Bölümler</button><div class="cluster"><button id="book" title="Notlar ve kaynaklar (N)">Notlar</button><button id="audio" title="Ses (S)">Ses</button><button id="fs" title="Tam ekran (F)">⛶</button></div></nav>
+<div id="toast"></div>
+</main>
+<dialog id="panel"><button id="close" aria-label="Kapat">×</button><div id="pane"></div></dialog>
+<noscript>Sunumu izlemek için JavaScript’i etkinleştirin.</noscript>
+<!-- Third-party notices: licenses.txt --></body></html>
